@@ -1,0 +1,312 @@
+/* Windows 7 Aero Theme */
+:root {
+    --aero-blue: linear-gradient(135deg, #4a9eff 0%, #1e5eff 100%);
+    --aero-glass: rgba(255, 255, 255, 0.1);
+    --taskbar-bg: linear-gradient(to bottom, #f0f0f0 0%, #d0d0d0 100%);
+    --window-bg: linear-gradient(to bottom, #f8f8f8 0%, #e8e8e8 100%);
+    --border-color: #a0a0a0;
+    --shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    overflow: hidden;
+    background: #000;
+}
+
+/* Boot Screen */
+.boot-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #1e5eff 0%, #4a9eff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.boot-content {
+    text-align: center;
+    color: white;
+}
+
+.windows-logo {
+    margin-bottom: 50px;
+}
+
+.logo-flag {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(45deg, #4a9eff, #1e5eff);
+    margin: 0 auto 20px;
+    border-radius: 8px;
+    position: relative;
+}
+
+.logo-flag::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(45deg, #ffffff, #e0e0e0);
+    border-radius: 4px;
+}
+
+.logo-text {
+    font-size: 48px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.boot-progress {
+    width: 400px;
+    margin: 0 auto;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ffffff, #e0e0e0);
+    width: 0%;
+    transition: width 0.1s ease;
+}
+
+.boot-text {
+    font-size: 16px;
+    opacity: 0.8;
+}
+
+/* Desktop */
+.desktop {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agc3R5bGU9InN0b3AtY29sb3I6IzMzMzMzMzsiIG9mZnNldD0iMCIvPgogICAgICA8c3RvcCBzdHlsZT0ic3RvcC1jb2xvcjojMDAwMDAwOyIgb2Zmc2V0PSIxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2cpIi8+Cjwvc3ZnPg==') no-repeat center center;
+    background-size: cover;
+}
+
+.desktop::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 40px;
+    background: linear-gradient(135deg, #4a9eff 0%, #1e5eff 50%, #003399 100%);
+    opacity: 0.8;
+    z-index: -1;
+}
+
+/* Desktop Icons */
+.desktop-icon {
+    position: absolute;
+    width: 80px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.1s ease;
+}
+
+.desktop-icon:hover {
+    transform: scale(1.05);
+}
+
+.desktop-icon:active {
+    transform: scale(0.95);
+}
+
+.icon-image {
+    font-size: 48px;
+    margin-bottom: 5px;
+    filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+.icon-label {
+    font-size: 12px;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    background: rgba(0, 0, 0, 0.3);
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+#computer-icon { top: 50px; left: 50px; }
+#recycle-bin-icon { top: 50px; left: 150px; }
+#documents-icon { top: 50px; left: 250px; }
+#calculator-icon { top: 150px; left: 50px; }
+#tictactoe-icon { top: 150px; left: 150px; }
+
+/* Windows */
+.window {
+    position: absolute;
+    top: 100px;
+    left: 200px;
+    width: 600px;
+    height: 400px;
+    background: var(--window-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    z-index: 100;
+}
+
+.window-titlebar {
+    height: 30px;
+    background: var(--aero-blue);
+    border-bottom: 1px solid var(--border-color);
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    cursor: move;
+}
+
+.window-title {
+    color: white;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.window-controls {
+    display: flex;
+    gap: 2px;
+}
+
+.window-controls button {
+    width: 20px;
+    height: 18px;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+    border-radius: 2px;
+    transition: background 0.1s ease;
+}
+
+.window-controls button:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.window-content {
+    padding: 20px;
+    height: calc(100% - 30px);
+    overflow-y: auto;
+}
+
+/* Taskbar */
+.taskbar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: var(--taskbar-bg);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    z-index: 200;
+}
+
+.start-button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 15px;
+    height: 100%;
+    background: linear-gradient(to bottom, #f8f8f8 0%, #e0e0e0 100%);
+    border: 1px solid var(--border-color);
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.8);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.start-button:hover {
+    background: linear-gradient(to bottom, #ffffff 0%, #f0f0f0 100%);
+}
+
+.start-logo {
+    font-size: 18px;
+    color: #1e5eff;
+}
+
+.taskbar-apps {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+}
+
+.taskbar-tray {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 10px;
+}
+
+.system-tray {
+    display: flex;
+    gap: 5px;
+}
+
+.tray-icon {
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.taskbar-clock {
+    text-align: right;
+    font-size: 12px;
+    color: #333;
+    font-weight: bold;
+}
+
+.taskbar-clock div {
+    line-height: 1.2;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+    .window {
+        width: 90vw;
+        height: 70vh;
+        left: 5vw;
+        top: 10vh;
+    }
+
+    .desktop-icon {
+        width: 60px;
+    }
+
+    .icon-image {
+        font-size: 36px;
+    }
+
+    .icon-label {
+        font-size: 10px;
+    }
+}

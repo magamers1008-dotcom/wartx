@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows 7 Clone</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Boot Screen -->
+    <div id="boot-screen" class="boot-screen">
+        <div class="boot-content">
+            <div class="windows-logo">
+                <div class="logo-flag"></div>
+                <div class="logo-text">Windows</div>
+            </div>
+            <div class="boot-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <div class="boot-text">Starting Windows...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Desktop -->
+    <div id="desktop" class="desktop" style="display: none;">
+        <!-- Desktop Icons -->
+        <div class="desktop-icon" id="computer-icon" data-window="computer">
+            <div class="icon-image">🖥️</div>
+            <div class="icon-label">Computer</div>
+        </div>
+        <div class="desktop-icon" id="recycle-bin-icon" data-window="recycle-bin">
+            <div class="icon-image">🗑️</div>
+            <div class="icon-label">Recycle Bin</div>
+        </div>
+        <div class="desktop-icon" id="documents-icon" data-window="documents">
+            <div class="icon-image">📁</div>
+            <div class="icon-label">Documents</div>
+        </div>
+        <div class="desktop-icon" id="calculator-icon" data-window="calculator">
+            <div class="icon-image">🧮</div>
+            <div class="icon-label">Calculator</div>
+        </div>
+        <div class="desktop-icon" id="tictactoe-icon" data-window="tictactoe">
+            <div class="icon-image">⭕</div>
+            <div class="icon-label">Tic-Tac-Toe</div>
+        </div>
+
+        <!-- Windows -->
+        <div class="window" id="computer-window" style="display: none;">
+            <div class="window-titlebar">
+                <div class="window-title">Computer</div>
+                <div class="window-controls">
+                    <button class="window-minimize">_</button>
+                    <button class="window-maximize">□</button>
+                    <button class="window-close">×</button>
+                </div>
+            </div>
+            <div class="window-content">
+                <div class="computer-content">
+                    <h3>Computer</h3>
+                    <div class="drive-icon">💽 Local Disk (C:)</div>
+                    <div class="drive-icon">💿 CD Drive (D:)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="window" id="recycle-bin-window" style="display: none;">
+            <div class="window-titlebar">
+                <div class="window-title">Recycle Bin</div>
+                <div class="window-controls">
+                    <button class="window-minimize">_</button>
+                    <button class="window-maximize">□</button>
+                    <button class="window-close">×</button>
+                </div>
+            </div>
+            <div class="window-content">
+                <div class="recycle-content">
+                    <h3>Recycle Bin</h3>
+                    <p>The Recycle Bin is empty.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="window" id="documents-window" style="display: none;">
+            <div class="window-titlebar">
+                <div class="window-title">Documents</div>
+                <div class="window-controls">
+                    <button class="window-minimize">_</button>
+                    <button class="window-maximize">□</button>
+                    <button class="window-close">×</button>
+                </div>
+            </div>
+            <div class="window-content">
+                <div class="documents-content">
+                    <h3>Documents</h3>
+                    <p>No documents found.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Taskbar -->
+        <div class="taskbar">
+            <div class="taskbar-start">
+                <div class="start-button">
+                    <div class="start-logo">⊞</div>
+                    <span>Start</span>
+                </div>
+            </div>
+            <div class="taskbar-apps">
+                <!-- Taskbar buttons will be added here dynamically -->
+            </div>
+            <div class="taskbar-tray">
+                <div class="system-tray">
+                    <div class="tray-icon">🔊</div>
+                    <div class="tray-icon">📶</div>
+                </div>
+                <div class="taskbar-clock">
+                    <div id="clock">12:00 PM</div>
+                    <div id="date">1/31/2026</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
